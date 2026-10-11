@@ -32,32 +32,31 @@
                 <div class="row g-2 align-items-end">
                     <!-- From Field -->
                     <div class="col-md-3">
-                        <label for="fromLocation" class="form-label small fw-medium text-secondary mb-1">From</label>
+                        <label for="fromLocation" class=" inputs form-label small fw-medium text-secondary mb-1">From</label>
                         <input type="text" class="form-control form-control-lg bg-light border-secondary-subtle"
                                id="fromLocation" name="from" placeholder="e.g., Toronto Pearson International Airport (XYZ)" required>
                     </div>
                     <!-- To Field -->
                     <div class="col-md-3">
-                        <label for="toLocation" class="form-label small fw-medium text-secondary mb-1">To</label>
+                        <label for="toLocation" class=" inputs form-label small fw-medium text-secondary mb-1">To</label>
                         <input type="text" class="form-control form-control-lg bg-light border-secondary-subtle"
                                id="toLocation" name="to" placeholder="e.g., Doha (Hamad international Airport)" required>
                     </div>
                     <!-- Departure Date Field -->
                     <div class="col-md-2">
-                        <label for="departureDate" class="form-label small fw-medium text-secondary mb-1">Departure Date</label>
+                        <label for="departureDate" class="inputs form-label small fw-medium text-secondary mb-1">Departure Date</label>
                         <input type="date" class="form-control form-control-lg bg-light border-secondary-subtle text-secondary"
                                id="departureDate" name="departureDate" required>
                     </div>
                     <!-- Passenger Dropdown-->
                     <div class="col-md-2">
-                        <label for="passengersCount" class="form-label small fw-medium text-secondary mb-1">Passengers</label>
-                        <select class="form-select form-control-lg bg-light border-secondary-subtle" name="passengers" id="passengersCount">
+                        <label for="passengersCount" class="inputs form-label small fw-medium text-secondary mb-1">Passengers</label>
+                        <select class="form-select form-select-lg bg-light border-secondary-subtle" name="passengers" id="passengersCount">
                         </select>
                     </div>
                     <!-- Passenger Dropdown-->
                     <div class="col-md-2">
-                        <button type="submit" class="btn btn-dark btn-lg w-100 fw-bold text-white transition-all py-2"
-                                style="background-color: #222;">Search</button>
+                        <button type="submit" class="search btn btn-dark btn-lg w-75 fw-semibold text-white transition-all py-2">Search</button>
                     </div>
                 </div>
             </form>
@@ -68,22 +67,31 @@
                 <div class="row g-2 align-items-end">
                     <!-- Hotel Destination -->
                     <div class="col-md-4">
-                        <label for="hotelDestination" class="form-label small fw-medium text-secondary mb-1">Destination</label>
-                        <input type="text" class="form-control form-control-lg bg-light border-secondary-subtle"
-                               id="hotelDestination" placeholder="Where are you staying?">
+                        <label for="hotelDestination" class="inputs form-label small fw-medium text-secondary mb-1">Hotels/Resorts</label>
+                        <!--<input type="text" class="form-control form-control-lg bg-light border-secondary-subtle"
+                               id="hotelDestination" placeholder="Where are you staying?">-->
+                        <select class="form-select form-control-lg bg-light border-secondary-subtle" name="destination" id="hotelDestination">
+                            <option value="" disabled selected hidden>Choose from the list below</option>
+                            <option value="1">Sandy Pearls</option>
+                            <option value="2">Al Doha</option>
+                            <option value="3">ABQ Suites</option>
+                            <option value="4">XYZ Resort</option>
+                            <option value="5">Lusail Resort</option>
+                            <option value="6">Suites</option>
+                        </select>
                     </div>
                     <!-- CheckInDate -->
                     <div class="col-md-4">
-                        <label for="checkInDate" class="form-label small fw-medium text-secondary mb-1">Check-in Date</label>
+                        <label for="checkInDate" class="inputs form-label small fw-medium text-secondary mb-1">Check-in Date</label>
                         <input type="date" class="form-control form-control-lg bg-light border-secondary-subtle" id="checkInDate" />
                     </div> 
                     <!-- CheckOutDate -->
                     <div class="col-md-4">
-                        <label for="checkOutDate" class="form-label small fw-medium text-secondary mb-1">Check-out Date</label>
+                        <label for="checkOutDate" class="inputs form-label small fw-medium text-secondary mb-1">Check-out Date</label>
                         <input type="date" class="form-control form-control-lg bg-light border-secondary-subtle" id="checkOutDate" />
                     </div>
                     <div class="col-md-2">
-                        <button type="submit" class="btn btn-dark btn-lg w-100 fw-semibold" style="background-color: #333">Search</button>
+                        <button type="submit" class="search btn btn-dark btn-lg w-75 fw-semibold">Search</button>
                     </div>
                 </div>
             </form>
@@ -91,6 +99,60 @@
 
     </div>
 </div>
+
+<!-- FEATURED DEALS -->
+
+<div class="mb-3">
+    <h4 class="fw-bold text-dark m-0">Featured Deals</h4>
+</div>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card-body p-3">
+            <h5 class="card-title fw-bold text-dark mb-1">Sandy Pearls</h5>
+            <div class="hotel-bar bg-secondary-subtle rounded mb-3"></div>
+            <p class="card-text fw-bold text-dark m-0">$164 <span class="text-secondary fw-normal small">/night</span></p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-body p-3">
+            <h5 class="card-title fw-bold text-dark mb-1">Al Doha</h5>
+            <div class="hotel-bar bg-secondary-subtle rounded mb-3"></div>
+            <p class="card-text fw-bold text-dark m-0">$104 <span class="text-secondary fw-normal small">/night</span></p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-body p-3">
+            <h5 class="card-title fw-bold text-dark mb-1">ABQ Suites</h5>
+            <div class="hotel-bar bg-secondary-subtle rounded mb-3" ></div>
+            <p class="card-text fw-bold text-dark m-0">$98 <span class="text-secondary fw-normal small">/night</span></p>
+        </div>
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card-body p-3">
+            <h5 class="card-title fw-bold text-dark mb-1">XYZ Resort</h5>
+            <div class="hotel-bars bg-secondary-subtle rounded mb-3"></div>
+            <p class="card-text fw-bold text-dark m-0">$164 <span class="text-secondary fw-normal small">/night</span></p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-body p-3">
+            <h5 class="card-title fw-bold text-dark mb-1">Lusail</h5>
+            <div class="hotel-bars bg-secondary-subtle rounded mb-3"></div>
+            <p class="card-text fw-bold text-dark m-0">$123 <span class="text-secondary fw-normal small">/night</span></p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-body p-3">
+            <h5 class="card-title fw-bold text-dark mb-1">Suites</h5>
+            <div class="hotel-bars bg-secondary-subtle rounded mb-3" ></div>
+            <p class="card-text fw-bold text-dark m-0">$100 <span class="text-secondary fw-normal small">/night</span></p>
+        </div>
+    </div>
+</div>
+
+
 
 @section Scripts {
     <script>
@@ -131,6 +193,25 @@
             background-color: #198754 !important;
             color: #ffffff !important;
             border-color: #198754 !important;
+            font-weight: bold !important;
+        }
+        .hotel-bar{
+            width: 80%; 
+            height: 30px; 
+            background-color: #2cbefe !important;
+            /*background-color: #11865a #664d03!important;*/
+        }
+        .hotel-bars{
+            width: 80%;
+            height: 30px;
+            background-color: greenyellow !important;
+            /*background-color: #11865a #664d03!important;*/
+        }
+        .search{
+            background-color: darkcyan !important;
+        }
+        .inputs{
+            color: darkcyan !important;
             font-weight: bold !important;
         }
     </style>
