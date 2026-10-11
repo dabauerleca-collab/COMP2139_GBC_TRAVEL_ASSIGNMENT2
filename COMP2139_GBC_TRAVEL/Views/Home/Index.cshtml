@@ -3,7 +3,140 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4" style="font-weight: bold; font-size: 34px">Where to next</h1>
+    <!--style="font-weight: bold; font-size: 34px" -->
+    <h1 class="display-4 fw-bold fs-2">Where to next</h1>
     <p>Search flights and hotels and compare your options</p>
     <!-- <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p> -->
 </div>
+<div class="mb-5">
+    <ul class="nav nav-tabs border-bottom-0 mb-0" id="searchTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active fw-semibold border border-bottom-0 px-4 py-2 text-dark bg-white"
+                    id="flights-tab" data-bs-toggle="tab" data-bs-target="#flights-panel" type="button"
+                    role="tab" aria-controls="flights-panel" aria-selected="true">
+                Flights
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-semibold border-0 px-4 py-2 text-dark bg-light"
+                    id="hotels-tab" data-bs-toggle="tab" data-bs-target="#hotels-panel" type="button"
+                    role="tab" aria-controls="hotels-panel" aria-selected="false">
+                Hotels
+            </button>
+        </li>
+    </ul>
+    <div class="tab-content border rounded-bottom rounded-end p-4 bg-white shadow-sm" id="searchTabsContent">
+        <!-- Flights form Panel -->
+        <div class="tab-pane fade show active" id="flights-panel" role="tabpanel" aria-labelledby="flights-tab">
+            <form action="/Search/Flights" method="get">
+                <div class="row g-2 align-items-end">
+                    <!-- From Field -->
+                    <div class="col-md-3">
+                        <label for="fromLocation" class="form-label small fw-medium text-secondary mb-1">From</label>
+                        <input type="text" class="form-control form-control-lg bg-light border-secondary-subtle"
+                               id="fromLocation" name="from" placeholder="e.g., Toronto Pearson International Airport (XYZ)" required>
+                    </div>
+                    <!-- To Field -->
+                    <div class="col-md-3">
+                        <label for="toLocation" class="form-label small fw-medium text-secondary mb-1">To</label>
+                        <input type="text" class="form-control form-control-lg bg-light border-secondary-subtle"
+                               id="toLocation" name="to" placeholder="e.g., Doha (Hamad international Airport)" required>
+                    </div>
+                    <!-- Departure Date Field -->
+                    <div class="col-md-2">
+                        <label for="departureDate" class="form-label small fw-medium text-secondary mb-1">Departure Date</label>
+                        <input type="date" class="form-control form-control-lg bg-light border-secondary-subtle text-secondary"
+                               id="departureDate" name="departureDate" required>
+                    </div>
+                    <!-- Passenger Dropdown-->
+                    <div class="col-md-2">
+                        <label for="passengersCount" class="form-label small fw-medium text-secondary mb-1">Passengers</label>
+                        <select class="form-select form-control-lg bg-light border-secondary-subtle" name="passengers" id="passengersCount">
+                        </select>
+                    </div>
+                    <!-- Passenger Dropdown-->
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-dark btn-lg w-100 fw-bold text-white transition-all py-2"
+                                style="background-color: #222;">Search</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <!-- Hotels form Panel -->
+        <div class="tab-pane fade" id="hotels-panel" role="tabpanel" aria-labelledby="hotels-tab">
+            <form action="/Search/Hotels" method="get">
+                <div class="row g-2 align-items-end">
+                    <!-- Hotel Destination -->
+                    <div class="col-md-4">
+                        <label for="hotelDestination" class="form-label small fw-medium text-secondary mb-1">Destination</label>
+                        <input type="text" class="form-control form-control-lg bg-light border-secondary-subtle"
+                               id="hotelDestination" placeholder="Where are you staying?">
+                    </div>
+                    <!-- CheckInDate -->
+                    <div class="col-md-4">
+                        <label for="checkInDate" class="form-label small fw-medium text-secondary mb-1">Check-in Date</label>
+                        <input type="date" class="form-control form-control-lg bg-light border-secondary-subtle" id="checkInDate" />
+                    </div> 
+                    <!-- CheckOutDate -->
+                    <div class="col-md-4">
+                        <label for="checkOutDate" class="form-label small fw-medium text-secondary mb-1">Check-out Date</label>
+                        <input type="date" class="form-control form-control-lg bg-light border-secondary-subtle" id="checkOutDate" />
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-dark btn-lg w-100 fw-semibold" style="background-color: #333">Search</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const passengersSelect =
+                document.getElementById("passengersCount");
+
+            // Stop safely if the dropdown does not exist.
+            if (!passengersSelect) {
+                return;
+            }
+
+            // Set the maximum number of passengers.
+            const maxPassengers = 10;
+
+            // Create the options before adding them to the dropdown.
+            const fragment = document.createDocumentFragment();
+
+            for (let i = 1; i <= maxPassengers; i++) {
+                const option = document.createElement("option");
+
+                option.value = i;
+                option.textContent = i;
+
+                fragment.appendChild(option);
+            }
+
+            // Add all options to the passenger dropdown.
+            passengersSelect.appendChild(fragment);
+
+            // Select 1 passenger by default.
+            passengersSelect.value = "1";
+        });
+    </script>
+    <style>
+        /* Active tab */
+        #searchTabs .nav-link.active {
+            background-color: #198754 !important;
+            color: #ffffff !important;
+            border-color: #198754 !important;
+            font-weight: bold !important;
+        }
+    </style>
+}
+
+
+
+ 
+

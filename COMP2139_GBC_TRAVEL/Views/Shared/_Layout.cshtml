@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/COMP2139_GBC_TRAVEL.styles.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 <body>
 <header>
@@ -21,18 +22,18 @@
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index"><i class="fa fa-home"></i>Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Flights" asp-action="Index">Flights</a>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Flights" asp-action="Index"><i class="fas fa-plane"></i>Flights</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Hotels" asp-action="Index">Hotels</a>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Hotels" asp-action="Index"><i class="fas fa-hotel"></i>Hotels</a>
                     </li>
                 </ul>
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Guest" asp-action="Index">Guest</a>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Guest" asp-action="Index"><i class="fas fa-user"></i>Guest</a>
                     </li>
                 </ul>
             </div>
@@ -46,9 +47,9 @@
 </div>
 
 <footer class="border-top footer text-muted">
-    <div class="container">
-        &copy; <!-- 2026 - COMP2139_GBC_TRAVEL - -->
-        GBC_Travel_Group_01 . FONCHO GERARD ECHU: 101642408, DIEGO BAUERLE: 101090163
+    <div class="container text-center">
+        GBC_Travel_Group_01 . FONCHO GERARD ECHU: 101642408, DIEGO BAUERLE: 101090163 . 
+         &copy; 2026<!-- 2026 - COMP2139_GBC_TRAVEL - -->
         <a asp-area="" asp-controller="Home" asp-action="Privacy"></a>
     </div>
 </footer>
