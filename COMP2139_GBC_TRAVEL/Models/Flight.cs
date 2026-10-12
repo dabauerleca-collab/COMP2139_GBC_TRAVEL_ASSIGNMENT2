@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace COMP2139_GBC_TRAVEL.Models;
 
-public class Flights
+public class Flight
 {
     public int FlightId { get; set; }
     

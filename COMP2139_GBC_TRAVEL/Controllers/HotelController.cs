@@ -2,7 +2,7 @@
 
 namespace COMP2139_GBC_TRAVEL.Controllers;
 
-public class FlightsController : Controller
+public class HotelController : Controller
 {
     // GET
     public IActionResult Index()
