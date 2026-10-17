@@ -1,1 +1,55 @@
-﻿
+﻿@model COMP2139_GBC_TRAVEL.Models.Flight
+
+@{
+    ViewData["Title"] = "Flight Details";
+}
+
+<div class="container mt-4">
+    <h1>Flight Details</h1>
+
+    <div class="card mt-3">
+        <div class="card-body">
+
+            <h4 class="card-title">
+                @Model.Airline - @Model.FlightNumber
+            </h4>
+
+            <hr />
+
+            <p>
+                <strong>Origin:</strong>
+                @Model.Origin
+            </p>
+
+            <p>
+                <strong>Destination:</strong>
+                @Model.Destination
+            </p>
+
+            <p>
+                <strong>Departure:</strong>
+                @Model.DepartureDate.ToString("MMM dd, yyyy h:mm tt")
+            </p>
+
+            <p>
+                <strong>Arrival:</strong>
+                @Model.ArrivalDate.ToString("MMM dd, yyyy h:mm tt")
+            </p>
+
+            <p>
+                <strong>Seats Available:</strong>
+                @Model.SeatsAvailable
+            </p>
+
+            <p>
+                <strong>Price:</strong>
+                @Model.Price.ToString("C")
+            </p>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back to Flights
+            </a>
+
+        </div>
+    </div>
+</div>

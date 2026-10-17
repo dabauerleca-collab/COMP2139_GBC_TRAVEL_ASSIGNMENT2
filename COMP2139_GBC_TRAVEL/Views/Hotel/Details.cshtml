@@ -1,2 +1,46 @@
-﻿
+﻿@model COMP2139_GBC_TRAVEL.Models.Hotel
 
+@{
+    ViewData["Title"] = "Hotel Details";
+}
+
+<div class="container mt-4">
+    <h1>Hotel Details</h1>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <h4 class="card-title">@Model.Name</h4>
+
+            <hr />
+
+            <p>
+                <strong>Location:</strong>
+                @Model.City, @Model.Country
+            </p>
+
+            <p>
+                <strong>Star Rating:</strong>
+                @Model.StarRating ⭐
+            </p>
+
+            <p>
+                <strong>Price Per Night:</strong>
+                @Model.PricePerNight.ToString("C")
+            </p>
+
+            <p>
+                <strong>Rooms Available:</strong>
+                @Model.RoomsAvailable
+            </p>
+
+            <p>
+                <strong>Amenities:</strong>
+                @Model.Amenities
+            </p>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Back to Hotels
+            </a>
+        </div>
+    </div>
+</div>

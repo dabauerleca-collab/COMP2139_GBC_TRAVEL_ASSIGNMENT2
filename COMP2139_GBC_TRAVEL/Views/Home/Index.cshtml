@@ -1,4 +1,4 @@
-﻿
+﻿@*
 @{
     ViewData["Title"] = "Home Page";
 }
@@ -217,7 +217,126 @@
             font-weight: bold !important;
         }
     </style>
+}*@
+@{
+    ViewData["Title"] = "Home";
 }
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Welcome to GBC Travel</h1>
+        <p class="lead">
+            Search for flights and hotels for your next trip.
+        </p>
+    </div>
+
+    <div class="row justify-content-center g-4">
+
+        <!-- Flight Search -->
+        <div class="col-md-5">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="card-title">Search Flights</h2>
+
+                    <p class="text-muted">
+                        Find available flights by origin, destination, and departure date.
+                    </p>
+
+                    <form asp-controller="Flights" asp-action="Index" method="get">
+
+                        <div class="mb-3">
+                            <label for="origin" class="form-label">Origin</label>
+                            <input type="text"
+                                   id="origin"
+                                   name="origin"
+                                   class="form-control"
+                                   placeholder="Toronto" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="destination" class="form-label">Destination</label>
+                            <input type="text"
+                                   id="destination"
+                                   name="destination"
+                                   class="form-control"
+                                   placeholder="Vancouver" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="departureDate" class="form-label">Departure Date</label>
+                            <input type="date"
+                                   id="departureDate"
+                                   name="departureDate"
+                                   class="form-control" />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Search Flights
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hotel Search -->
+        <div class="col-md-5">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h2 class="card-title">Search Hotels</h2>
+
+                    <p class="text-muted">
+                        Find hotels by city, star rating, and maximum price.
+                    </p>
+
+                    <form asp-controller="Hotels" asp-action="Index" method="get">
+
+                        <div class="mb-3">
+                            <label for="city" class="form-label">City</label>
+                            <input type="text"
+                                   id="city"
+                                   name="city"
+                                   class="form-control"
+                                   placeholder="Toronto" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="starRating" class="form-label">Star Rating</label>
+                            <select id="starRating"
+                                    name="starRating"
+                                    class="form-select">
+                                <option value="">Any Rating</option>
+                                <option value="3">3 Stars</option>
+                                <option value="4">4 Stars</option>
+                                <option value="5">5 Stars</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="maxPrice" class="form-label">
+                                Maximum Price Per Night
+                            </label>
+                            <input type="number"
+                                   id="maxPrice"
+                                   name="maxPrice"
+                                   class="form-control"
+                                   min="0"
+                                   step="1"
+                                   placeholder="300" />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Search Hotels
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
 
 
 

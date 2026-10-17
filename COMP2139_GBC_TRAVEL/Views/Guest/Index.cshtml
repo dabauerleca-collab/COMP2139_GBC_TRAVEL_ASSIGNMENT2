@@ -1,6 +1,27 @@
-﻿@{
+﻿@*@{
     ViewBag.Title = "title";
     Layout = "_Layout";
 }
 
-<h2>title</h2>
+<h2>title</h2>*@
+@{
+    ViewData["Title"] = "Guest";
+}
+
+<div class="container mt-5 text-center">
+    <h1>Welcome, Guest!</h1>
+
+    <p>Explore flights and hotels with GBC Travel.</p>
+
+    <a asp-controller="Flights"
+       asp-action="Index"
+       class="btn btn-primary">
+        Flights
+    </a>
+
+    <a asp-controller="Hotels"
+       asp-action="Index"
+       class="btn btn-secondary ms-2">
+        Hotels
+    </a>
+</div>
