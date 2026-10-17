@@ -1,20 +1,35 @@
 using System.Diagnostics;
+using COMP2139_GBC_TRAVEL.Data;
 using Microsoft.AspNetCore.Mvc;
 using COMP2139_GBC_TRAVEL.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace COMP2139_GBC_TRAVEL.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly ILogger<HomeController> _logger;
+    // private readonly ILogger<HomeController> _logger;
+    private readonly ApplicationDbContext _context;
 
-    public HomeController(ILogger<HomeController> logger)
+    public HomeController(ApplicationDbContext context)
     {
-        _logger = logger;
+        _context = context;
     }
 
     public IActionResult Index()
     {
+        ViewBag.FeaturedFlights = /*await */_context.Flights
+            .AsNoTracking()
+            .OrderBy(f => f.Price)
+            .Take(5)
+            .ToListAsync();
+
+        ViewBag.FeaturedHotels = /*await*/ _context.Hotels
+            .AsNoTracking()
+            .OrderBy(h => h.PricePerNight)
+            .Take(5)
+            .ToListAsync();
+        
         return View();
     }
 
