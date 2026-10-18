@@ -1,0 +1,10 @@
+C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\COMP2139-GBC-TRAVEL.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\COMP2139-GBC-TRAVEL.AssemblyInfoInputs.cache
+C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\COMP2139-GBC-TRAVEL.AssemblyInfo.cs
+C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\COMP2139-GBC-TRAVEL.csproj.CoreCompileInputs.cache
+C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\COMP2139-GBC-TRAVEL.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\COMP2139-GBC-TRAVEL.RazorAssemblyInfo.cache
+C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\COMP2139-GBC-TRAVEL.RazorAssemblyInfo.cs
+C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\COMP2139-GBC-TRAVEL.sourcelink.json
+C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\COMP2139-GBC-TRAVEL.csproj.AssemblyReference.cache
