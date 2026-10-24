@@ -36,10 +36,6 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmxpZ2h0c1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/echuf/RiderProjects/COMP2139_GBC_TRAVEL/COMP2139_GBC_TRAVEL/Views/Flights/Search.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmxpZ2h0c1xTZWFyY2guY3NodG1s
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/Users/echuf/RiderProjects/COMP2139_GBC_TRAVEL/COMP2139_GBC_TRAVEL/Views/Guest/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR3Vlc3RcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
@@ -58,10 +54,6 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/echuf/RiderProjects/COMP2139_GBC_TRAVEL/COMP2139_GBC_TRAVEL/Views/Hotels/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG90ZWxzXEluZGV4LmNzaHRtbA==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/echuf/RiderProjects/COMP2139_GBC_TRAVEL/COMP2139_GBC_TRAVEL/Views/Hotels/Search.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG90ZWxzXFNlYXJjaC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/echuf/RiderProjects/COMP2139_GBC_TRAVEL/COMP2139_GBC_TRAVEL/Views/Shared/Error.cshtml]

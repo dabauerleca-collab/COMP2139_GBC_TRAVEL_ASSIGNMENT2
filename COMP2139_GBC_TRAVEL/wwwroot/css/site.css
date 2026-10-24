@@ -29,3 +29,55 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+
+
+/* Navigation bar */
+.navbar {
+  background-color: #ffffff !important;
+  transition: box-shadow 0.3s ease;
+}
+
+.navbar:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Navigation links */
+.navbar .nav-link {
+  transition: color 0.25s ease, background-color 0.25s ease;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-weight: bold;
+}
+
+.navbar .nav-link:hover {
+  color: #ffffff !important;
+  background-color: green !important;
+}
+
+/* Search buttons */
+.btn-primary {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+}
+
+/* Search cards on the home page */
+.card {
+  transition: box-shadow 0.25s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+footer.border-top .container {
+  font-weight: bold;
+}
+
+
+
+
+

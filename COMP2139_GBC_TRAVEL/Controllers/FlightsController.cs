@@ -37,8 +37,19 @@ public class FlightsController : Controller
         // Search by departure date
         if (departureDate.HasValue)
         {
+            /*flights = flights.Where(f =>
+                f.DepartureDate.Date == departureDate.Value.Date);*/
+            var selectedDate = departureDate.Value.Date;
+
+            var startDate = DateTime.SpecifyKind(
+                selectedDate,
+                DateTimeKind.Utc);
+
+            var endDate = startDate.AddDays(1);
+
             flights = flights.Where(f =>
-                f.DepartureDate.Date == departureDate.Value.Date);
+                f.DepartureDate >= startDate &&
+                f.DepartureDate < endDate);
         }
 
         // Filter by maximum price

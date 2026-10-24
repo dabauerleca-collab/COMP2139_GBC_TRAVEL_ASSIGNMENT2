@@ -21,9 +21,7 @@ C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\obj\Debug\n
 C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\scopedcss\bundle\COMP2139_GBC_TRAVEL.styles.css
 C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\scopedcss\projectbundle\COMP2139_GBC_TRAVEL.bundle.scp.css
-C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\compressed\poq6ss38up-b9sayid5wm.gz
 C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\compressed\7vxlw8k2yj-61n19gt1b8.gz
-C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\compressed\gbjo8uxf3p-xtxxf3hu2r.gz
 C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\compressed\s3xpy0ag6a-t1cqhe9u97.gz
 C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\compressed\b92du4itzw-c2jlpeoesf.gz
 C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\compressed\ax5jzc04pc-sejl45xvog.gz
@@ -321,3 +319,5 @@ C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\bin\Debug\n
 C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\bin\Debug\net9.0\runtimes\win\lib\net8.0\System.Windows.Extensions.dll
 C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\COMP2139_GBC_TRAVEL.csproj.AssemblyReference.cache
 C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\COMP2139.3AA33EA8.Up2Date
+C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\compressed\poq6ss38up-ak9qq6ggn0.gz
+C:\Users\echuf\RiderProjects\COMP2139_GBC_TRAVEL\COMP2139_GBC_TRAVEL\obj\Debug\net9.0\compressed\gbjo8uxf3p-b3evy44epu.gz
