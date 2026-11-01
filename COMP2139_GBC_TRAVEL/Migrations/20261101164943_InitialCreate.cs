@@ -1,6 +1,5 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
-using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
@@ -18,16 +17,16 @@ namespace COMP2139_GBC_TRAVEL.Migrations
                 name: "Flights",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Airline = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    FlightNumber = table.Column<string>(type: "character varying(20)", maxLength: 20, nullable: false),
-                    Origin = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    Destination = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    DepartureDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
-                    ArrivalDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
-                    Price = table.Column<decimal>(type: "numeric", nullable: false),
-                    SeatsAvailable = table.Column<int>(type: "integer", nullable: false)
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Airline = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+                    FlightNumber = table.Column<string>(type: "TEXT", maxLength: 20, nullable: false),
+                    Origin = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+                    Destination = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+                    DepartureDate = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    ArrivalDate = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    Price = table.Column<decimal>(type: "TEXT", nullable: false),
+                    SeatsAvailable = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -38,15 +37,15 @@ namespace COMP2139_GBC_TRAVEL.Migrations
                 name: "Hotels",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    City = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    Country = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    StarRating = table.Column<int>(type: "integer", nullable: false),
-                    PricePerNight = table.Column<decimal>(type: "numeric", nullable: false),
-                    RoomsAvailable = table.Column<int>(type: "integer", nullable: false),
-                    Amenities = table.Column<string>(type: "character varying(500)", maxLength: 500, nullable: false)
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Name = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+                    City = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+                    Country = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+                    StarRating = table.Column<int>(type: "INTEGER", nullable: false),
+                    PricePerNight = table.Column<decimal>(type: "TEXT", nullable: false),
+                    RoomsAvailable = table.Column<int>(type: "INTEGER", nullable: false),
+                    Amenities = table.Column<string>(type: "TEXT", maxLength: 500, nullable: false)
                 },
                 constraints: table =>
                 {
