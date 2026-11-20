@@ -38,12 +38,23 @@ public class HotelsController : Controller
         }
 
         // Sorting
+        /*var hotelList = await hotels.ToListAsync();
         hotels = sortOrder switch
         {
             "priceLow" => hotels.OrderBy(h => h.PricePerNight),
             "priceHigh" => hotels.OrderByDescending(h => h.PricePerNight),
             "ratingHigh" => hotels.OrderByDescending(h => h.StarRating),
             _ => hotels.OrderBy(h => h.Name)
+        };*/
+        // Retrieve filtered hotels from the database
+        var hotelList = await hotels.ToListAsync();
+        // Sorting (performed in memory)
+        hotelList = sortOrder switch
+        {
+            "priceLow" => hotelList.OrderBy(h => h.PricePerNight).ToList(),
+            "priceHigh" => hotelList.OrderByDescending(h => h.PricePerNight).ToList(),
+            "ratingHigh" => hotelList.OrderByDescending(h => h.StarRating).ToList(),
+            _ => hotelList.OrderBy(h => h.Name).ToList()
         };
 
         // Keep search values in the form
@@ -52,7 +63,8 @@ public class HotelsController : Controller
         ViewBag.MaxPrice = maxPrice;
         ViewBag.SortOrder = sortOrder;
 
-        return View(await hotels.ToListAsync());
+        //return View(await hotels.ToListAsync());
+        return View(hotelList);
     }
 
     public async Task<IActionResult> Details(int? id)

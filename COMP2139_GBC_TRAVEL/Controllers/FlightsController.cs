@@ -59,17 +59,18 @@ public class FlightsController : Controller
         }
 
         // Sorting
+        var flightList = await flights.ToListAsync();
         if (sortOrder == "priceLow")
         {
-            flights = flights.OrderBy(f => f.Price);
+            flightList = flightList.OrderBy(f => f.Price).ToList();
         }
         else if (sortOrder == "priceHigh")
         {
-            flights = flights.OrderByDescending(f => f.Price);
+            flightList = flightList.OrderByDescending(f => f.Price).ToList();
         }
         else if (sortOrder == "date")
         {
-            flights = flights.OrderBy(f => f.DepartureDate);
+            flightList = flightList.OrderBy(f => f.DepartureDate).ToList();
         }
 
         // Keep search/filter values visible after searching
@@ -79,8 +80,8 @@ public class FlightsController : Controller
         ViewBag.MaxPrice = maxPrice;
         ViewBag.SortOrder = sortOrder;
 
-        return View(await flights.ToListAsync());
-        
+        //return View(await flights.ToListAsync());
+        return View(flightList);
     }
 
     public async Task<IActionResult> Details(int? id)
