@@ -1,5 +1,6 @@
 using COMP2139_GBC_TRAVEL.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileSystemGlobbing.Internal.Patterns;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,6 +29,12 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+//Point to project area
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}" )
+    .WithStaticAssets();
 
 app.MapControllerRoute(
         name: "default",
