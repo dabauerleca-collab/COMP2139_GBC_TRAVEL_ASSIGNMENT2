@@ -20,4 +20,11 @@
       <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="9.0.12" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Areas\Admin\Views\CarRentals\" />
+      <Folder Include="Areas\Admin\Views\Flights\" />
+      <Folder Include="Areas\Admin\Views\Hotels\" />
+      <Folder Include="Areas\Admin\Views\Shared\" />
+    </ItemGroup>
+
 </Project>
