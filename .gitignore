@@ -3,3 +3,4 @@ bin/
 obj/COMP2139_GBC_TRAVEL/travel.db-shm
 COMP2139_GBC_TRAVEL/travel.db-wal
 COMP2139_GBC_TRAVEL/travel.db-journal
+/COMP2139_GBC_TRAVEL/obj/
