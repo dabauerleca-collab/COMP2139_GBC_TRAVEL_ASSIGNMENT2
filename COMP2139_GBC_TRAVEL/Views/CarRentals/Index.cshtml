@@ -1,0 +1,120 @@
+@model IEnumerable<COMP2139_GBC_TRAVEL.Models.CarRental>
+
+@{
+    ViewData["Title"] = "Car Rentals";
+}
+
+<div class="container mt-4">
+
+    <h1>Car Rentals</h1>
+    <p>Find the perfect rental car for your trip.</p>
+
+    <form asp-controller="CarRentals"
+          asp-action="Index"
+          method="get"
+          class="row g-3 mb-4">
+
+        <div class="col-md-5">
+            <label class="form-label">
+                Pickup Location
+            </label>
+
+            <input type="text"
+                   name="pickupLocation"
+                   value="@ViewBag.PickupLocation"
+                   class="form-control"
+                   placeholder="Enter city" />
+        </div>
+
+        <div class="col-md-5">
+            <label class="form-label">
+                Car Type
+            </label>
+
+            <input type="text"
+                   name="carType"
+                   value="@ViewBag.CarType"
+                   class="form-control"
+                   placeholder="SUV, Sedan, Economy" />
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit"
+                    class="btn btn-primary w-100">
+                Search
+            </button>
+        </div>
+
+        <div>
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Clear Search
+            </a>
+        </div>
+
+    </form>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No rental cars found.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+
+            @foreach (var car in Model)
+            {
+                <div class="col-md-4 mb-4">
+
+                    <div class="card h-100 shadow-sm">
+
+                        <div class="card-body">
+
+                            <h4 class="card-title">
+                                @car.Model
+                            </h4>
+
+                            <p>
+                                <strong>Company:</strong>
+                                @car.Company
+                            </p>
+
+                            <p>
+                                <strong>Car Type:</strong>
+                                @car.CarType
+                            </p>
+
+                            <p>
+                                <strong>Pickup Location:</strong>
+                                @car.PickupLocation
+                            </p>
+
+                            <p>
+                                <strong>Available:</strong>
+                                @car.CarsAvailable
+                            </p>
+
+                            <h5 class="text-success">
+                                @car.PricePerDay.ToString("C")
+                                / day
+                            </h5>
+
+                            <a asp-action="Details"
+                               asp-route-id="@car.Id"
+                               class="btn btn-primary">
+                                View Details
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

@@ -81,6 +81,95 @@ namespace COMP2139_GBC_TRAVEL.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("COMP2139_GBC_TRAVEL.Models.CarRental", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("CarType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("CarsAvailable")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Company")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PickupLocation")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("PricePerDay")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CarRentals");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CarType = "Economy",
+                            CarsAvailable = 10,
+                            Company = "Enterprise",
+                            Model = "Toyota Corolla",
+                            PickupLocation = "Toronto",
+                            PricePerDay = 45.00m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CarType = "Compact",
+                            CarsAvailable = 8,
+                            Company = "Hertz",
+                            Model = "Honda Civic",
+                            PickupLocation = "Vancouver",
+                            PricePerDay = 55.00m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CarType = "SUV",
+                            CarsAvailable = 6,
+                            Company = "Avis",
+                            Model = "Toyota RAV4",
+                            PickupLocation = "Calgary",
+                            PricePerDay = 85.00m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CarType = "Sedan",
+                            CarsAvailable = 12,
+                            Company = "Budget",
+                            Model = "Hyundai Elantra",
+                            PickupLocation = "Montreal",
+                            PricePerDay = 50.00m
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CarType = "SUV",
+                            CarsAvailable = 5,
+                            Company = "National",
+                            Model = "Ford Explorer",
+                            PickupLocation = "Halifax",
+                            PricePerDay = 95.00m
+                        });
+                });
+
             modelBuilder.Entity("COMP2139_GBC_TRAVEL.Models.Flight", b =>
                 {
                     b.Property<int>("Id")

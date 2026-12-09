@@ -10,8 +10,10 @@ public class TravelDbContext : IdentityDbContext<ApplicationUser>
         : base(options)
     {
     }
+
     public DbSet<Flight> Flights { get; set; }
     public DbSet<Hotel> Hotels { get; set; }
+    public DbSet<CarRental> CarRentals { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -137,6 +139,60 @@ public class TravelDbContext : IdentityDbContext<ApplicationUser>
                 PricePerNight = 200,
                 RoomsAvailable = 18,
                 Amenities = "Free Wi-Fi, Harbour View, Fitness Centre, Restaurant"
+            }
+        );
+
+        // Seed 5 car rentals
+        modelBuilder.Entity<CarRental>().HasData(
+            new CarRental
+            {
+                Id = 1,
+                Company = "Enterprise",
+                Model = "Toyota Corolla",
+                CarType = "Economy",
+                PickupLocation = "Toronto",
+                PricePerDay = 45.00m,
+                CarsAvailable = 10
+            },
+            new CarRental
+            {
+                Id = 2,
+                Company = "Hertz",
+                Model = "Honda Civic",
+                CarType = "Compact",
+                PickupLocation = "Vancouver",
+                PricePerDay = 55.00m,
+                CarsAvailable = 8
+            },
+            new CarRental
+            {
+                Id = 3,
+                Company = "Avis",
+                Model = "Toyota RAV4",
+                CarType = "SUV",
+                PickupLocation = "Calgary",
+                PricePerDay = 85.00m,
+                CarsAvailable = 6
+            },
+            new CarRental
+            {
+                Id = 4,
+                Company = "Budget",
+                Model = "Hyundai Elantra",
+                CarType = "Sedan",
+                PickupLocation = "Montreal",
+                PricePerDay = 50.00m,
+                CarsAvailable = 12
+            },
+            new CarRental
+            {
+                Id = 5,
+                Company = "National",
+                Model = "Ford Explorer",
+                CarType = "SUV",
+                PickupLocation = "Halifax",
+                PricePerDay = 95.00m,
+                CarsAvailable = 5
             }
         );
     }

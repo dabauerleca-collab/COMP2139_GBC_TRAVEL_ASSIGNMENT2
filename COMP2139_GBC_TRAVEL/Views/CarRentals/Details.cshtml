@@ -1,0 +1,75 @@
+@model COMP2139_GBC_TRAVEL.Models.CarRental
+
+@{
+    ViewData["Title"] = "Car Rental Details";
+}
+
+<div class="container mt-4">
+
+    <h1>Car Rental Details</h1>
+
+    <div class="card shadow-sm mt-3">
+
+        <div class="card-header bg-primary text-white">
+            <h3>@Model.Model</h3>
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Rental Company:</strong>
+                @Model.Company
+            </p>
+
+            <p>
+                <strong>Car Model:</strong>
+                @Model.Model
+            </p>
+
+            <p>
+                <strong>Car Type:</strong>
+                @Model.CarType
+            </p>
+
+            <p>
+                <strong>Pickup Location:</strong>
+                @Model.PickupLocation
+            </p>
+
+            <p>
+                <strong>Cars Available:</strong>
+                @Model.CarsAvailable
+            </p>
+
+            <h4 class="text-success">
+                @Model.PricePerDay.ToString("C") / day
+            </h4>
+
+            @if (Model.CarsAvailable > 0)
+            {
+                <span class="badge bg-success">
+                    Available
+                </span>
+            }
+            else
+            {
+                <span class="badge bg-danger">
+                    Unavailable
+                </span>
+            }
+
+        </div>
+
+        <div class="card-footer">
+
+            <a asp-controller="CarRentals"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Back to Car Rentals
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
