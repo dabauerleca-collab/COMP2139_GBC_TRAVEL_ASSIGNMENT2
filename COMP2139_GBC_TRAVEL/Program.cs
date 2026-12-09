@@ -1,5 +1,4 @@
-/*using COMP2139_GBC_TRAVEL.Data;
-using Microsoft.EntityFrameworkCore;*/
+
 using COMP2139_GBC_TRAVEL.Data;
 using COMP2139_GBC_TRAVEL.Models;
 using Microsoft.AspNetCore.Identity;
@@ -7,11 +6,9 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Add services
 builder.Services.AddControllersWithViews();
 
-/*builder.Services.AddDbContext<TravelDbContext>(options => 
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));*/
 builder.Services.AddDbContext<TravelDbContext>(options =>
     options.UseSqlite(
         builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -29,11 +26,70 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Create roles and admin account
+using (var scope = app.Services.CreateScope())
+{
+    var roleManager = scope.ServiceProvider
+        .GetRequiredService<RoleManager<IdentityRole>>();
+
+    var userManager = scope.ServiceProvider
+        .GetRequiredService<UserManager<ApplicationUser>>();
+
+    string[] roles = { "Admin", "Traveller" };
+
+    foreach (var role in roles)
+    {
+        if (!await roleManager.RoleExistsAsync(role))
+        {
+            var result = await roleManager.CreateAsync(
+                new IdentityRole(role));
+
+            if (!result.Succeeded)
+            {
+                throw new Exception("Unable to create role: " + role);
+            }
+        }
+    }
+
+    var adminEmail = "admin@gbctravel.com";
+    var adminPassword = "Admin123!";
+
+    var adminUser = await userManager.FindByEmailAsync(adminEmail);
+
+    if (adminUser == null)
+    {
+        adminUser = new ApplicationUser
+        {
+            UserName = adminEmail,
+            Email = adminEmail,
+            EmailConfirmed = true
+        };
+
+        var result = await userManager.CreateAsync(
+            adminUser, adminPassword);
+
+        if (!result.Succeeded)
+        {
+            throw new Exception("Unable to create admin account.");
+        }
+    }
+
+    if (!await userManager.IsInRoleAsync(adminUser, "Admin"))
+    {
+        var result = await userManager.AddToRoleAsync(
+            adminUser, "Admin");
+
+        if (!result.Succeeded)
+        {
+            throw new Exception("Unable to assign Admin role.");
+        }
+    }
+}
+
+// Configure the HTTP request pipeline
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -45,16 +101,16 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
-//Point to project area
+// Area routes
 app.MapControllerRoute(
-    name: "areas",
-    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}" )
+        name: "areas",
+        pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+// Default route
 app.MapControllerRoute(
         name: "default",
         pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();

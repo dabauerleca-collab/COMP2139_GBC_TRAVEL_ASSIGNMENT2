@@ -1,0 +1,64 @@
+@model IEnumerable<COMP2139_GBC_TRAVEL.Models.CarRental>
+
+@{
+    ViewData["Title"] = "Manage Car Rentals";
+}
+
+<h1>Manage Car Rentals</h1>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    Add Car Rental
+</a>
+
+<table class="table table-striped table-bordered">
+
+    <thead>
+    <tr>
+        <th>Company</th>
+        <th>Model</th>
+        <th>Car Type</th>
+        <th>Pickup Location</th>
+        <th>Price Per Day</th>
+        <th>Cars Available</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    @foreach (var car in Model)
+    {
+        <tr>
+            <td>@car.Company</td>
+            <td>@car.Model</td>
+            <td>@car.CarType</td>
+            <td>@car.PickupLocation</td>
+            <td>@car.PricePerDay.ToString("C")</td>
+            <td>@car.CarsAvailable</td>
+
+            <td>
+                <a asp-action="Edit"
+                   asp-route-id="@car.Id"
+                   class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <a asp-action="Delete"
+                   asp-route-id="@car.Id"
+                   class="btn btn-danger btn-sm">
+                    Delete
+                </a>
+            </td>
+        </tr>
+    }
+
+    </tbody>
+
+</table>

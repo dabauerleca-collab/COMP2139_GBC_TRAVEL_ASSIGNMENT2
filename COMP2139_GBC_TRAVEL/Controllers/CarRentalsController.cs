@@ -1,3 +1,5 @@
+
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using COMP2139_GBC_TRAVEL.Data;
@@ -18,7 +20,7 @@ public class CarRentalsController : Controller
         _logger = logger;
     }
 
-    // Display all car rentals and search results
+    // Search car rentals
     [HttpGet]
     public async Task<IActionResult> Index(
         string? pickupLocation,
@@ -46,7 +48,7 @@ public class CarRentalsController : Controller
         return View(await carRentals.ToListAsync());
     }
 
-    // Display details of a selected car rental
+    // Car rental details
     [HttpGet("CarRentals/Details/{id:int}")]
     public async Task<IActionResult> Details(int id)
     {
@@ -63,5 +65,141 @@ public class CarRentalsController : Controller
         }
 
         return View(carRental);
+    }
+
+    // Manage car rentals
+    [Authorize(Roles = "Admin")]
+    [HttpGet]
+    public async Task<IActionResult> Manage()
+    {
+        return View(await _context.CarRentals
+            .AsNoTracking()
+            .ToListAsync());
+    }
+
+    // Create car rental
+    [Authorize(Roles = "Admin")]
+    [HttpGet]
+    public IActionResult Create()
+    {
+        return View();
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(
+        [Bind("Company,Model,CarType,PickupLocation,PricePerDay,CarsAvailable")]
+        CarRental carRental)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(carRental);
+        }
+
+        _context.CarRentals.Add(carRental);
+        await _context.SaveChangesAsync();
+
+        _logger.LogInformation(
+            "Car rental {Id} created.", carRental.Id);
+
+        TempData["Success"] = "Car rental added successfully.";
+
+        return RedirectToAction(nameof(Manage));
+    }
+
+    // Edit car rental
+    [Authorize(Roles = "Admin")]
+    [HttpGet("CarRentals/Edit/{id:int}")]
+    public async Task<IActionResult> Edit(int id)
+    {
+        var carRental = await _context.CarRentals.FindAsync(id);
+
+        if (carRental == null)
+        {
+            return NotFound();
+        }
+
+        return View(carRental);
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPost("CarRentals/Edit/{id:int}")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(
+        int id,
+        [Bind("Id,Company,Model,CarType,PickupLocation,PricePerDay,CarsAvailable")]
+        CarRental carRental)
+    {
+        if (id != carRental.Id)
+        {
+            return NotFound();
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(carRental);
+        }
+
+        var existingCar = await _context.CarRentals.FindAsync(id);
+
+        if (existingCar == null)
+        {
+            return NotFound();
+        }
+
+        existingCar.Company = carRental.Company;
+        existingCar.Model = carRental.Model;
+        existingCar.CarType = carRental.CarType;
+        existingCar.PickupLocation = carRental.PickupLocation;
+        existingCar.PricePerDay = carRental.PricePerDay;
+        existingCar.CarsAvailable = carRental.CarsAvailable;
+
+        await _context.SaveChangesAsync();
+
+        _logger.LogInformation(
+            "Car rental {Id} updated.", id);
+
+        TempData["Success"] = "Car rental updated successfully.";
+
+        return RedirectToAction(nameof(Manage));
+    }
+
+    // Delete confirmation
+    [Authorize(Roles = "Admin")]
+    [HttpGet("CarRentals/Delete/{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var carRental = await _context.CarRentals.FindAsync(id);
+
+        if (carRental == null)
+        {
+            return NotFound();
+        }
+
+        return View(carRental);
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPost("CarRentals/Delete/{id:int}")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var carRental = await _context.CarRentals.FindAsync(id);
+
+        if (carRental == null)
+        {
+            return NotFound();
+        }
+
+        _context.CarRentals.Remove(carRental);
+        await _context.SaveChangesAsync();
+
+        _logger.LogInformation(
+            "Car rental {Id} deleted.", id);
+
+        TempData["Success"] = "Car rental deleted successfully.";
+
+        return RedirectToAction(nameof(Manage));
     }
 }
