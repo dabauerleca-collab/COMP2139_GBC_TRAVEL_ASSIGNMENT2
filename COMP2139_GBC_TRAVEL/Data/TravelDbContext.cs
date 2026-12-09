@@ -1,15 +1,15 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using COMP2139_GBC_TRAVEL.Models;
 
 namespace COMP2139_GBC_TRAVEL.Data;
 
-public class TravelDbContext : DbContext
+public class TravelDbContext : IdentityDbContext<ApplicationUser>
 {
     public TravelDbContext(DbContextOptions<TravelDbContext> options)
         : base(options)
     {
     }
-
     public DbSet<Flight> Flights { get; set; }
     public DbSet<Hotel> Hotels { get; set; }
 

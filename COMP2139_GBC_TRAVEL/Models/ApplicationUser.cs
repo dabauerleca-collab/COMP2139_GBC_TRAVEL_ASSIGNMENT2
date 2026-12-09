@@ -1,6 +1,8 @@
-﻿namespace COMP2139_GBC_TRAVEL.Models;
+﻿using Microsoft.AspNetCore.Identity;
 
-public class ApplicationUser
+namespace COMP2139_GBC_TRAVEL.Models;
+
+public class ApplicationUser : IdentityUser
 {
-    
+    // Additional user properties can be added later.
 }
