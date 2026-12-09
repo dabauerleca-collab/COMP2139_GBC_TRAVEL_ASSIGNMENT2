@@ -1,0 +1,112 @@
+
+@model COMP2139_GBC_TRAVEL.Models.Booking
+
+@{
+    ViewData["Title"] = "Booking Confirmation";
+}
+
+<h1>Booking Confirmation</h1>
+
+<div class="alert alert-success">
+    Your booking has been completed successfully!
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+
+        <h4>Booking Details</h4>
+
+        <p>
+            <strong>Booking Number:</strong>
+            #@Model.Id
+        </p>
+
+        <p>
+            <strong>Service Type:</strong>
+            @Model.ServiceType
+        </p>
+
+        @if (Model.Flight != null)
+        {
+            <p>
+                <strong>Flight:</strong>
+                @Model.Flight.Airline
+                @Model.Flight.FlightNumber
+            </p>
+
+            <p>
+                <strong>Route:</strong>
+                @Model.Flight.Origin to
+                @Model.Flight.Destination
+            </p>
+        }
+
+        @if (Model.Hotel != null)
+        {
+            <p>
+                <strong>Hotel:</strong>
+                @Model.Hotel.Name
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                @Model.Hotel.City
+            </p>
+        }
+
+        @if (Model.CarRental != null)
+        {
+            <p>
+                <strong>Car:</strong>
+                @Model.CarRental.Company
+                @Model.CarRental.Model
+            </p>
+
+            <p>
+                <strong>Pickup Location:</strong>
+                @Model.CarRental.PickupLocation
+            </p>
+        }
+
+        <p>
+            <strong>Quantity:</strong>
+            @Model.Quantity
+        </p>
+
+        <p>
+            <strong>Start Date:</strong>
+            @Model.StartDate.ToString("yyyy-MM-dd")
+        </p>
+
+        @if (Model.Duration.HasValue)
+        {
+            <p>
+                <strong>Duration:</strong>
+                @Model.Duration
+                @(Model.ServiceType == "Hotel" ? "night(s)" : "day(s)")
+            </p>
+        }
+
+        <p>
+            <strong>Booking Date:</strong>
+            @Model.BookingDate.ToString("yyyy-MM-dd")
+        </p>
+
+        <h4>
+            Total Price: @Model.TotalPrice.ToString("C")
+        </h4>
+
+    </div>
+</div>
+
+<a asp-controller="Bookings"
+   asp-action="MyBookings"
+   class="btn btn-primary">
+    My Bookings
+</a>
+
+<a asp-controller="Home"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Back to Home
+</a>

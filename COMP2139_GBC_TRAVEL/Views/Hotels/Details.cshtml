@@ -5,10 +5,12 @@
 }
 
 <div class="container mt-4">
+
     <h1>Hotel Details</h1>
 
-    <div class="card mt-3">
+    <div class="card mt-3 shadow-sm">
         <div class="card-body">
+
             <h4 class="card-title">@Model.Name</h4>
 
             <hr />
@@ -38,9 +40,29 @@
                 @Model.Amenities
             </p>
 
-            <a asp-action="Index" class="btn btn-secondary">
+            @if (Model.RoomsAvailable > 0)
+            {
+                <a asp-controller="Bookings"
+                   asp-action="Create"
+                   asp-route-serviceType="Hotel"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-success">
+                    Book Hotel
+                </a>
+            }
+            else
+            {
+                <span class="badge bg-danger">
+                    No Rooms Available
+                </span>
+            }
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
                 Back to Hotels
             </a>
+
         </div>
     </div>
+
 </div>

@@ -1,0 +1,133 @@
+
+@model IEnumerable<COMP2139_GBC_TRAVEL.Models.Booking>
+
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<div class="container mt-4">
+
+    <h1>My Bookings</h1>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You do not have any bookings yet.
+        </div>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-primary">
+            Explore Travel Services
+        </a>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-striped table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Service</th>
+                        <th>Details</th>
+                        <th>Quantity</th>
+                        <th>Start Date</th>
+                        <th>Duration</th>
+                        <th>Total Price</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var booking in Model)
+                    {
+                        <tr>
+
+                            <td>@booking.Id</td>
+
+                            <td>@booking.ServiceType</td>
+
+                            <td>
+                                @if (booking.Flight != null)
+                                {
+                                    <span>
+                                        @booking.Flight.Airline
+                                        @booking.Flight.FlightNumber
+                                    </span>
+                                }
+                                else if (booking.Hotel != null)
+                                {
+                                    <span>
+                                        @booking.Hotel.Name
+                                    </span>
+                                }
+                                else if (booking.CarRental != null)
+                                {
+                                    <span>
+                                        @booking.CarRental.Company
+                                        @booking.CarRental.Model
+                                    </span>
+                                }
+                            </td>
+
+                            <td>@booking.Quantity</td>
+
+                            <td>
+                                @booking.StartDate.ToString("yyyy-MM-dd")
+                            </td>
+
+                            <td>
+                                @if (booking.Duration.HasValue)
+                                {
+                                    @booking.Duration
+
+                                    @(booking.ServiceType == "Hotel"
+                                        ? " night(s)"
+                                        : " day(s)")
+                                }
+                                else
+                                {
+                                    <span>N/A</span>
+                                }
+                            </td>
+
+                            <td>
+                                @booking.TotalPrice.ToString("C")
+                            </td>
+
+                            <td>
+                                <a asp-controller="Bookings"
+                                   asp-action="Confirmation"
+                                   asp-route-id="@booking.Id"
+                                   class="btn btn-sm btn-primary">
+                                    View Details
+                                </a>
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-secondary mt-3">
+        Back to Home
+    </a>
+
+</div>

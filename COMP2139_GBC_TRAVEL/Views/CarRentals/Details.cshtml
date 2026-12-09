@@ -62,6 +62,17 @@
 
         <div class="card-footer">
 
+            @if (Model.CarsAvailable > 0)
+            {
+                <a asp-controller="Bookings"
+                   asp-action="Create"
+                   asp-route-serviceType="CarRental"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-success">
+                    Book Car
+                </a>
+            }
+
             <a asp-controller="CarRentals"
                asp-action="Index"
                class="btn btn-secondary">

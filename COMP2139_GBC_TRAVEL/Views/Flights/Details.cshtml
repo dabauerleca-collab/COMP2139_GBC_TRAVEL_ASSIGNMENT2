@@ -5,9 +5,10 @@
 }
 
 <div class="container mt-4">
+
     <h1>Flight Details</h1>
 
-    <div class="card mt-3">
+    <div class="card mt-3 shadow-sm">
         <div class="card-body">
 
             <h4 class="card-title">
@@ -46,10 +47,30 @@
                 @Model.Price.ToString("C")
             </p>
 
-            <a asp-action="Index" class="btn btn-secondary">
+            @if (Model.SeatsAvailable > 0 &&
+                 Model.DepartureDate > DateTime.UtcNow)
+            {
+                <a asp-controller="Bookings"
+                   asp-action="Create"
+                   asp-route-serviceType="Flight"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-success">
+                    Book Flight
+                </a>
+            }
+            else
+            {
+                <span class="badge bg-danger">
+                    Booking Unavailable
+                </span>
+            }
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
                 Back to Flights
             </a>
 
         </div>
     </div>
+
 </div>

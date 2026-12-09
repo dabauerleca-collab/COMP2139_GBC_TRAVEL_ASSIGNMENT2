@@ -81,6 +81,58 @@ namespace COMP2139_GBC_TRAVEL.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("COMP2139_GBC_TRAVEL.Models.Booking", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("BookingDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("CarRentalId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("Duration")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("FlightId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("HotelId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ServiceType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("TotalPrice")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CarRentalId");
+
+                    b.HasIndex("FlightId");
+
+                    b.HasIndex("HotelId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Bookings");
+                });
+
             modelBuilder.Entity("COMP2139_GBC_TRAVEL.Models.CarRental", b =>
                 {
                     b.Property<int>("Id")
@@ -217,8 +269,8 @@ namespace COMP2139_GBC_TRAVEL.Migrations
                         {
                             Id = 1,
                             Airline = "Air Canada",
-                            ArrivalDate = new DateTime(2026, 11, 10, 10, 15, 0, 0, DateTimeKind.Utc),
-                            DepartureDate = new DateTime(2026, 11, 10, 8, 0, 0, 0, DateTimeKind.Utc),
+                            ArrivalDate = new DateTime(2027, 1, 10, 10, 15, 0, 0, DateTimeKind.Utc),
+                            DepartureDate = new DateTime(2027, 1, 10, 8, 0, 0, 0, DateTimeKind.Utc),
                             Destination = "Vancouver",
                             FlightNumber = "AC101",
                             Origin = "Toronto",
@@ -229,8 +281,8 @@ namespace COMP2139_GBC_TRAVEL.Migrations
                         {
                             Id = 2,
                             Airline = "WestJet",
-                            ArrivalDate = new DateTime(2026, 11, 12, 12, 45, 0, 0, DateTimeKind.Utc),
-                            DepartureDate = new DateTime(2026, 11, 12, 10, 30, 0, 0, DateTimeKind.Utc),
+                            ArrivalDate = new DateTime(2027, 1, 12, 12, 45, 0, 0, DateTimeKind.Utc),
+                            DepartureDate = new DateTime(2027, 1, 12, 10, 30, 0, 0, DateTimeKind.Utc),
                             Destination = "Calgary",
                             FlightNumber = "WS205",
                             Origin = "Toronto",
@@ -241,8 +293,8 @@ namespace COMP2139_GBC_TRAVEL.Migrations
                         {
                             Id = 3,
                             Airline = "Air Canada",
-                            ArrivalDate = new DateTime(2026, 11, 15, 14, 20, 0, 0, DateTimeKind.Utc),
-                            DepartureDate = new DateTime(2026, 11, 15, 13, 0, 0, 0, DateTimeKind.Utc),
+                            ArrivalDate = new DateTime(2027, 1, 15, 14, 20, 0, 0, DateTimeKind.Utc),
+                            DepartureDate = new DateTime(2027, 1, 15, 13, 0, 0, 0, DateTimeKind.Utc),
                             Destination = "Montreal",
                             FlightNumber = "AC303",
                             Origin = "Toronto",
@@ -253,8 +305,8 @@ namespace COMP2139_GBC_TRAVEL.Migrations
                         {
                             Id = 4,
                             Airline = "Porter Airlines",
-                            ArrivalDate = new DateTime(2026, 11, 18, 16, 35, 0, 0, DateTimeKind.Utc),
-                            DepartureDate = new DateTime(2026, 11, 18, 15, 30, 0, 0, DateTimeKind.Utc),
+                            ArrivalDate = new DateTime(2027, 1, 18, 16, 35, 0, 0, DateTimeKind.Utc),
+                            DepartureDate = new DateTime(2027, 1, 18, 15, 30, 0, 0, DateTimeKind.Utc),
                             Destination = "Ottawa",
                             FlightNumber = "PD410",
                             Origin = "Toronto",
@@ -265,8 +317,8 @@ namespace COMP2139_GBC_TRAVEL.Migrations
                         {
                             Id = 5,
                             Airline = "WestJet",
-                            ArrivalDate = new DateTime(2026, 11, 20, 20, 10, 0, 0, DateTimeKind.Utc),
-                            DepartureDate = new DateTime(2026, 11, 20, 18, 0, 0, 0, DateTimeKind.Utc),
+                            ArrivalDate = new DateTime(2027, 1, 20, 20, 10, 0, 0, DateTimeKind.Utc),
+                            DepartureDate = new DateTime(2027, 1, 20, 18, 0, 0, 0, DateTimeKind.Utc),
                             Destination = "Halifax",
                             FlightNumber = "WS550",
                             Origin = "Toronto",
@@ -318,56 +370,56 @@ namespace COMP2139_GBC_TRAVEL.Migrations
                         new
                         {
                             Id = 1,
-                            Amenities = "Free Wi-Fi, Pool, Fitness Centre, Restaurant",
+                            Amenities = "Free Wi-Fi, Pool, Fitness Centre, Restaurant, Parking",
                             City = "Toronto",
                             Country = "Canada",
                             Name = "Maple Leaf Hotel",
-                            PricePerNight = 220m,
-                            RoomsAvailable = 15,
+                            PricePerNight = 230m,
+                            RoomsAvailable = 18,
                             StarRating = 4
                         },
                         new
                         {
                             Id = 2,
-                            Amenities = "Free Wi-Fi, Ocean View, Spa, Pool, Restaurant",
+                            Amenities = "Free Wi-Fi, Ocean View, Spa, Pool, Restaurant, Parking",
                             City = "Vancouver",
                             Country = "Canada",
                             Name = "Pacific View Hotel",
-                            PricePerNight = 350m,
-                            RoomsAvailable = 10,
+                            PricePerNight = 375m,
+                            RoomsAvailable = 12,
                             StarRating = 5
                         },
                         new
                         {
                             Id = 3,
-                            Amenities = "Free Wi-Fi, Parking, Fitness Centre, Breakfast",
+                            Amenities = "Free Wi-Fi, Parking, Fitness Centre, Breakfast, Mountain View",
                             City = "Calgary",
                             Country = "Canada",
                             Name = "Mountain Lodge",
-                            PricePerNight = 190m,
-                            RoomsAvailable = 20,
+                            PricePerNight = 205m,
+                            RoomsAvailable = 22,
                             StarRating = 4
                         },
                         new
                         {
                             Id = 4,
-                            Amenities = "Free Wi-Fi, Breakfast, Restaurant",
+                            Amenities = "Free Wi-Fi, Breakfast, Restaurant, Parking",
                             City = "Montreal",
                             Country = "Canada",
                             Name = "Old Montreal Inn",
-                            PricePerNight = 160m,
-                            RoomsAvailable = 12,
+                            PricePerNight = 175m,
+                            RoomsAvailable = 15,
                             StarRating = 3
                         },
                         new
                         {
                             Id = 5,
-                            Amenities = "Free Wi-Fi, Harbour View, Fitness Centre, Restaurant",
+                            Amenities = "Free Wi-Fi, Harbour View, Fitness Centre, Restaurant, Breakfast",
                             City = "Halifax",
                             Country = "Canada",
                             Name = "Harbour Hotel",
-                            PricePerNight = 200m,
-                            RoomsAvailable = 18,
+                            PricePerNight = 215m,
+                            RoomsAvailable = 20,
                             StarRating = 4
                         });
                 });
@@ -498,6 +550,38 @@ namespace COMP2139_GBC_TRAVEL.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("COMP2139_GBC_TRAVEL.Models.Booking", b =>
+                {
+                    b.HasOne("COMP2139_GBC_TRAVEL.Models.CarRental", "CarRental")
+                        .WithMany()
+                        .HasForeignKey("CarRentalId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("COMP2139_GBC_TRAVEL.Models.Flight", "Flight")
+                        .WithMany()
+                        .HasForeignKey("FlightId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("COMP2139_GBC_TRAVEL.Models.Hotel", "Hotel")
+                        .WithMany()
+                        .HasForeignKey("HotelId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("COMP2139_GBC_TRAVEL.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CarRental");
+
+                    b.Navigation("Flight");
+
+                    b.Navigation("Hotel");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
